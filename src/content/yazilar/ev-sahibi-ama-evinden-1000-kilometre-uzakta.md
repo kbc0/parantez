@@ -1,5 +1,5 @@
 ---
-baslik: "Ev Sahibi ama Evinden 1000 Kilometre Uzakta!"
+baslik: "Ev Sahibi Ama Evinden 1000 Kilometre Uzakta!"
 konu: "spor"
 yazar: "Melih Dursun"
 spot: "Başkasının evinde misafir ağırlamanın olası bedeli ve bol bol biber gazı..."
