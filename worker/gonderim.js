@@ -87,13 +87,23 @@ export async function sayiyiPlanla(env, metin, kim) {
   if (!Number.isInteger(v.sayi) || v.sayi < 1 || !v.yazilar.length || !Number.isFinite(zaman)) return null;
   const simdi = Date.now();
   const son = await db.prepare('SELECT id, durum, zaman FROM gonderimler WHERE sayi = ? ORDER BY id DESC LIMIT 1').bind(v.sayi).first();
+  // Yayın günü bugüne çekildi ama 09:00 geçti: plan kendiliğinden öne alınmaz (geçmişe planlanamaz), okur uyarılır
+  const bugunGecti = zaman <= simdi + 60e3 && simdi - zaman < 24 * 3600e3;
   if (son?.durum === 'planli') {
     // "Şimdi gönder" ile planlanmış olanın saatine dokunulmaz
-    if (son.zaman === zaman || son.zaman <= simdi + 60e3 || zaman <= simdi + 60e3) return null;
+    if (son.zaman === zaman || son.zaman <= simdi + 60e3) return null;
+    if (zaman <= simdi + 60e3) {
+      return bugunGecti
+        ? `Yayın saati geçtiği için bülten planı değişmedi; şu an planlı zaman: ${tarihYazisi(son.zaman)}. Bugün göndermek için Bülten'de planı iptal edip "Şimdi gönder"i seç.`
+        : null;
+    }
     await db.prepare("UPDATE gonderimler SET zaman = ? WHERE id = ? AND durum = 'planli'").bind(zaman, son.id).run();
     return `Bülten gönderimi ${tarihYazisi(zaman)} olarak güncellendi.`;
   }
-  if (son || zaman <= simdi + 60e3) return null;
+  if (son) return null;
+  if (zaman <= simdi + 60e3) {
+    return bugunGecti ? 'Yayın saati geçtiği için bülten kendiliğinden planlanmadı. Göndermek için Bülten\'de "Şimdi gönder"i seç.' : null;
+  }
   const acik = await db.prepare("SELECT sayi FROM gonderimler WHERE durum IN ('planli', 'yayinda', 'gonderiliyor') LIMIT 1").first();
   if (acik) return null;
   await db.prepare(`INSERT INTO gonderimler (sayi, durum, zaman, planlayan, planlayan_ad, olusturma) VALUES (?, 'planli', ?, ?, ?, ?)`)
