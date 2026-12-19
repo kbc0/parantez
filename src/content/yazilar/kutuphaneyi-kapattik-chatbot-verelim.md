@@ -7,7 +7,7 @@ gorsel: "/gorseller/kutuphaneyi-kapattik-chatbot-verelim-ci3c.jpg"
 neden: "İnsanlığın binlerce yıldır ürettiği bilgiye erişimimizi iki üç Amerikan şirketinin iyi niyetine emanet ediyoruz. Kendilerinin her zaman yaptıkları gibi insanlığın ortak çıkarlarını ticari çıkarlarının üstünde tutacağından en ufak bi şüphemiz yok."
 kisaca:
   - "Anna's Archive kapandı. Neyse ki yapay zeka şirketleri kitapları vaktinde indirmişlerdi."
-  - "20 dolar verdik, kitabı yine bulamadık. Rus'a mail attık."
+  - "20 dolar verdik, kitabı yine bulamadık. Rus dostumuza mail attık."
   - "Bilginin tekelleşmesi konusunda Amerikalı dostlarımıza güvenimiz tam, içimiz rahat."
 ---
 
